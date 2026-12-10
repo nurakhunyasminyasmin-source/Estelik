@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <clipPath id="head"><ellipse cx="200" cy="218" rx="122" ry="112"/></clipPath>
+  </defs>
+  <!-- ears -->
+  <circle cx="108" cy="118" r="48" fill="#DBA8BC"/>
+  <circle cx="102" cy="111" r="26" fill="#FDF6F3"/>
+  <circle cx="292" cy="118" r="48" fill="#A6CBE0"/>
+  <circle cx="298" cy="111" r="26" fill="#FDF6F3"/>
+  <!-- head: pink, with the blue half laid over it along the seam -->
+  <ellipse cx="200" cy="218" rx="122" ry="112" fill="#DBA8BC"/>
+  <g clip-path="url(#head)">
+    <path d="M174 80 C186 146 214 188 224 244 C229 272 214 302 212 360 L420 360 L420 80 Z" fill="#A6CBE0"/>
+    <path d="M176 104 C188 148 214 190 224 244 C229 272 214 302 212 334" fill="none" stroke="#3B3347" stroke-width="5" stroke-linecap="round" stroke-dasharray="11 9"/>
+  </g>
+  <!-- face -->
+  <circle cx="150" cy="206" r="11.5" fill="#3B3347"/>
+  <circle cx="250" cy="206" r="11.5" fill="#3B3347"/>
+  <ellipse cx="200" cy="262" rx="58" ry="44" fill="#FDF6F3"/>
+  <path d="M181 242 C181 229 219 229 219 242 C219 254 207 262 200 264 C193 262 181 254 181 242 Z" fill="#3B3347"/>
+  <path d="M200 264 L200 274 M178 270 C186 284 198 283 200 274 C202 283 214 284 222 270" fill="none" stroke="#3B3347" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
