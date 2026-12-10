@@ -9,12 +9,11 @@
 /* ================================================================
    НАСТРОЙКИ ВЛАДЕЛЬЦА - всё, что нужно менять, находится здесь.
    Пустая строка "" значит «пока не указано»: на сайте будет надпись
-   «уточняется». Эти же поля можно менять в админке (#admin → «Содержимое
-   сайта») и публиковать кнопкой - тогда этот блок перепишется сам.
+   «уточняется». Эти же поля владелец может менять прямо на сайте
+   и публиковать кнопкой - тогда этот блок перепишется сам.
 
-   adminPassword  - пароль для входа в админку по адресу …#admin
-                    (это замок на экран; сами заказы видит только владелец
-                    артефакта, вошедший в Claude).
+   adminPasswordHash - отпечаток (SHA-256) пароля владельца; сам пароль
+                    здесь не хранится.
    sizes          - размеры мишки: cm - рост в сантиметрах, price - цена
                     текстом, например "25 000 ₸", items - сколько вещей малыша
                     нужно, например "2-3".
@@ -27,7 +26,7 @@
                     hours - когда вы отвечаете.
    ================================================================ */
 window.ESTELIK_OWNER = {
-  "adminPassword": "change-me",
+  "adminPasswordHash": "c7a67b14cba49c542e0c0d9a11556b092fe89c9ce656f52c023e620c09e47320",
   "sizes": {
     "S": { "cm": "30", "price": "15 000 ₸", "items": "2-3" },
     "M": { "cm": "40", "price": "20 000 ₸", "items": "4-6" }
@@ -167,7 +166,7 @@ window.ESTELIK_I18N = {
     footer: "Памятные мишки ручной работы",
     /* админка */
     admTitle: "Заказы Estelik", admPw: "Пароль", admEnter: "Войти", admWrong: "Неверный пароль",
-    admPwWarn: "Пароль ещё стандартный. Смените его в настройках владельца или во вкладке «Содержимое сайта».",
+    admPwWarn: "Пароль не задан. Задайте его во вкладке «Содержимое сайта».",
     admBack: "На сайт", admLogout: "Выйти",
     admTabOrders: "Заказы", admTabContent: "Содержимое сайта",
     admDate: "Дата", admName: "Имя", admContact: "Контакт", admSize: "Размер", admStatus: "Статус", admOpen: "Открыть",
@@ -202,7 +201,7 @@ window.ESTELIK_I18N = {
     admCaptionRu: "Подпись (RU)", admCaptionKz: "Подпись (KZ)",
     admRevName: "Имя", admRevText: "Текст отзыва", admRevPhoto: "Фото",
     admQRu: "Вопрос (RU)", admQKz: "Вопрос (KZ)", admARu: "Ответ (RU)", admAKz: "Ответ (KZ)",
-    f_adminPassword: "Пароль админки",
+    f_adminPassword: "Новый пароль (пусто - не менять)",
     f_sizeScm: "Размер S - рост, см", f_sizeSprice: "Размер S - цена", f_sizeMcm: "Размер M - рост, см", f_sizeMprice: "Размер M - цена",
     f_prepay: "Предоплата (сумма или %)", f_kaspiLink: "Ссылка Kaspi для перевода", f_kaspiPhone: "Номер Kaspi для перевода", f_kaspiRecipient: "Получатель перевода",
     f_igUrl: "Ссылка на Instagram", f_igHandle: "Ник в Instagram",
@@ -327,7 +326,7 @@ window.ESTELIK_I18N = {
     ctSoon: "жақында болады",
     footer: "Қолдан тігілген естелік аюлар",
     admTitle: "Estelik тапсырыстары", admPw: "Құпиясөз", admEnter: "Кіру", admWrong: "Құпиясөз қате",
-    admPwWarn: "Құпиясөз әлі стандартты. Оны иесінің баптауларында немесе «Сайт мазмұны» бөлімінде ауыстырыңыз.",
+    admPwWarn: "Құпиясөз орнатылмаған. Оны «Сайт мазмұны» бөлімінде орнатыңыз.",
     admBack: "Сайтқа", admLogout: "Шығу",
     admTabOrders: "Тапсырыстар", admTabContent: "Сайт мазмұны",
     admDate: "Күні", admName: "Аты", admContact: "Байланыс", admSize: "Өлшемі", admStatus: "Күйі", admOpen: "Ашу",
@@ -362,7 +361,7 @@ window.ESTELIK_I18N = {
     admCaptionRu: "Жазба (RU)", admCaptionKz: "Жазба (KZ)",
     admRevName: "Есімі", admRevText: "Пікір мәтіні", admRevPhoto: "Фото",
     admQRu: "Сұрақ (RU)", admQKz: "Сұрақ (KZ)", admARu: "Жауап (RU)", admAKz: "Жауап (KZ)",
-    f_adminPassword: "Админка құпиясөзі",
+    f_adminPassword: "Жаңа құпиясөз (бос - өзгермейді)",
     f_sizeScm: "S өлшемі - бойы, см", f_sizeSprice: "S өлшемі - бағасы", f_sizeMcm: "M өлшемі - бойы, см", f_sizeMprice: "M өлшемі - бағасы",
     f_prepay: "Алдын ала төлем (сома немесе %)", f_kaspiLink: "Аударымға арналған Kaspi сілтемесі", f_kaspiPhone: "Аударымға арналған Kaspi нөмірі", f_kaspiRecipient: "Аударым алушысы",
     f_igUrl: "Instagram сілтемесі", f_igHandle: "Instagram-дағы ник",
@@ -1087,7 +1086,7 @@ delete CONTENT.gallery; delete CONTENT.reviews;
 function g(o, path) { return path.split('.').reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
 function s(o, path, v) { var ks = path.split('.'); var last = ks.pop(); var t = ks.reduce(function (a, k) { if (a[k] == null || typeof a[k] !== 'object') a[k] = {}; return a[k]; }, o); t[last] = v; }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
-['sizes.S.cm','sizes.S.price','sizes.S.items','sizes.M.cm','sizes.M.price','sizes.M.items','kaspi.prepayment','kaspi.link','kaspi.phone','kaspi.recipient','instagram.url','instagram.handle','contacts.whatsapp','contacts.phone','contacts.email','contacts.city','contacts.hours','adminPassword'].forEach(function (p) { if (g(OWNER, p) == null) s(OWNER, p, ''); });
+['sizes.S.cm','sizes.S.price','sizes.S.items','sizes.M.cm','sizes.M.price','sizes.M.items','kaspi.prepayment','kaspi.link','kaspi.phone','kaspi.recipient','instagram.url','instagram.handle','contacts.whatsapp','contacts.phone','contacts.email','contacts.city','contacts.hours','adminPasswordHash'].forEach(function (p) { if (g(OWNER, p) == null) s(OWNER, p, ''); });
 
 /* ---------- mount ---------- */
 var root = document.getElementById('es-root');
@@ -1859,16 +1858,52 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 function authed() { return ssGet('es-adm') === '1'; }
+function sha256(input) {
+  function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+  var ascii = unescape(encodeURIComponent(String(input))), maxWord = 4294967296, i, j, result = '', words = [], bitLen = ascii.length * 8;
+  var hash = [], k = [], primeCounter = 0, isComposite = {};
+  for (var candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      if (primeCounter < 8) hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while (ascii.length % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii.length; i++) { j = ascii.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+  words[words.length] = (bitLen / maxWord) | 0;
+  words[words.length] = bitLen;
+  for (j = 0; j < words.length;) {
+    var w = words.slice(j, j += 16), oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+      var temp1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+        (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { var bt = (hash[i] >> (j * 8)) & 255; result += (bt < 16 ? '0' : '') + bt.toString(16); }
+  return result;
+}
+function checkPw(v) {
+  if (OWNER.adminPasswordHash) return sha256(v) === String(OWNER.adminPasswordHash).toLowerCase();
+  return !!OWNER.adminPassword && v === String(OWNER.adminPassword);
+}
 function renderAdmin() {
   var el = $('#admin');
   if (!authed()) {
     el.innerHTML = '<div class="wrap"><form class="adm-login" id="adm-login"><h1 style="font-size:1.8rem">' + esc(t('admTitle')) + '</h1><div class="field"><label class="lbl" for="adm-pw">' + esc(t('admPw')) + '</label><input class="inp" id="adm-pw" type="password" autocomplete="current-password"></div><p class="err" id="adm-pw-err" hidden>' + esc(t('admWrong')) + '</p><button class="btn btn-primary" type="submit">' + esc(t('admEnter')) + '</button><a class="btn btn-ghost" href="#top">' + esc(t('admBack')) + '</a></form></div>';
-    $('#adm-login').addEventListener('submit', function (e) { e.preventDefault(); if ($('#adm-pw').value === String(OWNER.adminPassword)) { ssSet('es-adm', '1'); renderAdmin(); } else { $('#adm-pw-err').hidden = false; } });
+    $('#adm-login').addEventListener('submit', function (e) { e.preventDefault(); if (checkPw($('#adm-pw').value)) { ssSet('es-adm', '1'); renderAdmin(); } else { $('#adm-pw-err').hidden = false; } });
     setTimeout(function () { var p = $('#adm-pw'); if (p) p.focus(); }, 30);
     return;
   }
   el.innerHTML = '<div class="wrap adm"><div class="adm-top"><h1>' + esc(t('admTitle')) + '</h1><div class="adm-actions"><div class="lang" role="group" aria-label="' + esc(t('langLabel')) + '"><button type="button" data-alang="ru" aria-pressed="' + (lang === 'ru') + '">RU</button><button type="button" data-alang="kz" aria-pressed="' + (lang === 'kz') + '">KZ</button></div><a class="btn btn-ghost btn-sm" href="#top">' + esc(t('admBack')) + '</a><button type="button" class="btn btn-ghost btn-sm" id="adm-out">' + esc(t('admLogout')) + '</button></div></div>' +
-    (String(OWNER.adminPassword) === 'change-me' ? '<p class="note warn" style="margin-bottom:16px">' + esc(t('admPwWarn')) + '</p>' : '') +
+    (!OWNER.adminPasswordHash ? '<p class="note warn" style="margin-bottom:16px">' + esc(t('admPwWarn')) + '</p>' : '') +
     '<div class="adm-tabs" role="tablist"><button role="tab" type="button" data-tab="orders" aria-selected="' + (admTab === 'orders') + '">' + esc(t('admTabOrders')) + '</button><button role="tab" type="button" data-tab="content" aria-selected="' + (admTab === 'content') + '">' + esc(t('admTabContent')) + '</button></div><div id="adm-body"></div></div>';
   $$('[data-alang]', el).forEach(function (b) { b.addEventListener('click', function () { switchLang(b.getAttribute('data-alang')); }); });
   $$('.lang', el).forEach(function (l) { l.setAttribute('data-on', lang); });
@@ -1989,7 +2024,7 @@ var OWNER_FIELDS = [
 ];
 function ensureDrafts() { if (!draftOwner) draftOwner = clone(OWNER); if (!draftContent) draftContent = clone(CONTENT); }
 function inp(id, val, path, multi) { return multi ? '<textarea class="inp" id="' + id + '" data-path="' + path + '" rows="3">' + esc(val) + '</textarea>' : '<input class="inp" id="' + id + '" data-path="' + path + '" value="' + esc(val) + '">'; }
-function fld(id, label, val, path, multi) { return '<div class="field"><label class="lbl" for="' + id + '">' + esc(label) + '</label>' + inp(id, val, path, multi) + '</div>'; }
+function fld(id, label, val, path, multi) { var f = '<div class="field"><label class="lbl" for="' + id + '">' + esc(label) + '</label>' + inp(id, val, path, multi) + '</div>'; return path === 'o:adminPassword' ? f.replace('<input ', '<input type="password" autocomplete="new-password" ') : f; }
 function renderEditor() {
   ensureDrafts(); var body = $('#adm-body'); if (!body) return; var dc = draftContent;
   var h = '<div class="ed"><p class="note">' + esc(t('admContentLead')) + '</p>';
@@ -2038,7 +2073,8 @@ async function publishContent(btn) {
   ensureDrafts(); var st = $('#ed-state'); var art = await artP;
   if (!art) { st.textContent = t('admCantPublish'); return; }
   btn.disabled = true; st.textContent = t('admPublishing');
-  try { await art.publish(buildDocument(draftOwner, draftContent)); st.textContent = t('admPublished'); edDirty = false; }
+  var ow = clone(draftOwner); if (ow.adminPassword) ow.adminPasswordHash = sha256(String(ow.adminPassword)); delete ow.adminPassword;
+  try { await art.publish(buildDocument(ow, draftContent)); st.textContent = t('admPublished'); edDirty = false; }
   catch (e) {
     btn.disabled = false; var code = e && e.code;
     st.textContent = (code === 'not_writer' || code === 'not_granted' || code === 'capability_disabled') ? t('admCantPublish') : code === 'conflict' ? t('admConflict') : t('admPublishErr');
